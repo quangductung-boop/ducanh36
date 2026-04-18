@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ducanh 36 - Cyber Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ====== VARIABLES ====== */
+        :root {
+            --cyan: #00f3ff;
+            --magenta: #ff00ff;
+            --red: #ff003c;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --glass: rgba(10, 10, 10, 0.8);
+            --font-head: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        /* ====== GLOBAL ====== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: #fff;
+            font-family: var(--font-body);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            position: relative;
+        }
+
+        /* Cyber Background Overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--darker) 100%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            background: var(--glass);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ====== TYPOGRAPHY & GLITCH ====== */
+        h1 {
+            font-family: var(--font-head);
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--red);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--cyan);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 44px, 0); }
+            20% { clip: rect(65px, 9999px, 88px, 0); }
+            40% { clip: rect(23px, 9999px, 12px, 0); }
+            60% { clip: rect(78px, 9999px, 99px, 0); }
+            80% { clip: rect(4px, 9999px, 53px, 0); }
+            100% { clip: rect(32px, 9999px, 21px, 0); }
+        }
+
+        /* ====== INPUTS & TABS ====== */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #888;
+            font-family: var(--font-head);
+            font-size: 16px;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            color: var(--cyan);
+            border-bottom: 2px solid var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-left: 3px solid var(--cyan);
+            padding: 12px;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* ====== BUTTONS ====== */
+        .cyber-btn {
+            width: 100%;
+            background: transparent;
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 12px;
+            font-family: var(--font-head);
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .cyber-btn:hover {
+            background: var(--cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyan);
+        }
+
+        .btn-magenta { border-color: var(--magenta); color: var(--magenta); }
+        .btn-magenta:hover { background: var(--magenta); box-shadow: 0 0 15px var(--magenta); color: #fff;}
+
+        .btn-red { border-color: var(--red); color: var(--red); }
+        .btn-red:hover { background: var(--red); box-shadow: 0 0 15px var(--red); color: #fff; }
+
+        /* ====== ADMIN PANEL ====== */
+        #admin-panel {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px dashed var(--magenta);
+            background: rgba(255, 0, 255, 0.05);
+        }
+
+        .key-display {
+            margin-top: 10px;
+            font-family: monospace;
+            color: var(--magenta);
+            text-align: center;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        /* ====== TOAST & MODAL ====== */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cyber-toast {
+            background: var(--glass);
+            border-left: 4px solid var(--red);
+            color: #fff;
+            padding: 15px 20px;
+            font-family: var(--font-body);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+            animation: slideInRight 0.3s forwards, fadeOut 0.3s 2.7s forwards;
+            backdrop-filter: blur(5px);
+        }
+
+        .cyber-toast.success {
+            border-left-color: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        #custom-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-box {
+            background: var(--darker);
+            border: 1px solid var(--cyan);
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+            animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-box p {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #fff;
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div id="custom-modal" class="hidden">
+        <div class="modal-box">
+            <h2 style="font-family: var(--font-head); color: var(--cyan); text-shadow: 0 0 10px var(--cyan);">SYSTEM MESSAGE</h2>
+            <p id="modal-msg"></p>
+            <button class="cyber-btn" onclick="closeModal()">Được rồi</button>
+        </div>
+    </div>
+
+    <div id="auth-view" class="container">
+        <h1 class="glitch-text" data-text="ducanh 36">ducanh 36</h1>
+        
+        <div class="tabs">
+            <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+            <button id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Đăng kí</button>
+        </div>
+
+        <div id="form-login">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="login-user" placeholder="Nhập tên đăng nhập...">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-pass" placeholder="Nhập mật khẩu...">
+            </div>
+            <button class="cyber-btn" onclick="handleLogin()">Đăng nhập</button>
+        </div>
+
+        <div id="form-register" class="hidden">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="reg-user" placeholder="Nhập tên đăng nhập mới...">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="reg-pass" placeholder="Tạo mật khẩu...">
+            </div>
+            <button class="cyber-btn btn-magenta" onclick="handleRegister()">Đăng kí</button>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="container hidden">
+        <h1 class="glitch-text" data-text="ducanh auto demo👾" style="font-size: 24px;">ducanh auto demo👾</h1>
+        
+        <div class="input-group">
+            <label>Nhập tên tài khoản TikTok</label>
+            <input type="text" id="tiktok-account" placeholder="@nhap_tai_khoan">
+        </div>
+        
+        <div class="input-group">
+            <label>License Key</label>
+            <input type="text" id="license-key" placeholder="DU-XXXX-XXXX-XXXX">
+        </div>
+
+        <div id="admin-panel" class="hidden">
+            <h3 style="color: var(--magenta); font-family: var(--font-head); margin-bottom: 10px; text-align: center;">[ ADMIN ROOT ]</h3>
+            <button class="cyber-btn btn-magenta" onclick="generateKey()">Generate Key</button>
+            <div id="admin-key-display" class="key-display"></div>
+        </div>
+
+        <button class="cyber-btn" onclick="handleStart()" style="margin-top: 10px;">Bắt đầu</button>
+        <button class="cyber-btn btn-red" onclick="handleLogout()" style="margin-top: 15px; padding: 8px;">Đăng xuất</button>
+    </div>
+
+    <script>
+        /* --- CẤU HÌNH WEBHOOK DISCORD --- */
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1493980553010216970/TScm104V-TIMBOISx3AUcPH6pS25XIXYTX9CgCkjjYeUuANJARt8YytiHFvlJpbONJMq"; 
+
+        /* --- INITIALIZE DATA --- */
+        const DEFAULT_ADMIN = "ducanh36";
+        const DEFAULT_PASS = "ducanhezhaha@";
+
+        // Khởi tạo Database vào LocalStorage nếu chưa có
+        if (!localStorage.getItem('cyber_users')) {
+            const initialUsers = {};
+            initialUsers[DEFAULT_ADMIN] = DEFAULT_PASS;
+            localStorage.setItem('cyber_users', JSON.stringify(initialUsers));
+        }
+        
+        if (!localStorage.getItem('cyber_keys')) {
+            localStorage.setItem('cyber_keys', JSON.stringify([]));
+        }
+
+        let currentUser = null;
+
+        /* --- UI CONTROLLERS --- */
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `cyber-toast ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if(container.contains(toast)) {
+                    container.removeChild(toast);
+                }
+            }, 3000);
+        }
+
+        function showModal(message) {
+            document.getElementById('modal-msg').innerText = message;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            document.getElementById('tab-login').classList.remove('active');
+            document.getElementById('tab-register').classList.remove('active');
+            document.getElementById('form-login').classList.add('hidden');
+            document.getElementById('form-register').classList.add('hidden');
+
+            if (tab === 'login') {
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('form-login').classList.remove('hidden');
+            } else {
+                document.getElementById('tab-register').classList.add('active');
+                document.getElementById('form-register').classList.remove('hidden');
+            }
+        }
+
+        /* --- AUTHENTICATION LOGIC --- */
+        function handleRegister() {
+            const user = document.getElementById('reg-user').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+
+            if (!user || !pass) {
+                return showToast("Vui lòng điền đủ Username và Password!");
+            }
+
+            const users = JSON.parse(localStorage.getItem('cyber_users'));
+            if (users[user]) {
+                return showToast("Tài khoản đã tồn tại!");
+            }
+
+            users[user] = pass;
+            localStorage.setItem('cyber_users', JSON.stringify(users));
+            
+            showToast("Đăng kí thành công! Vui lòng đăng nhập.", "success");
+            
+            // Xóa form và quay về tab login
+            document.getElementById('reg-user').value = '';
+            document.getElementById('reg-pass').value = '';
+            switchAuthTab('login');
+        }
+
+        function handleLogin() {
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+
+            if (!user || !pass) {
+                return showToast("Vui lòng nhập tài khoản và mật khẩu!");
+            }
+
+            const users = JSON.parse(localStorage.getItem('cyber_users'));
+
+            if (users[user] && users[user] === pass) {
+                currentUser = user;
+                showToast("Truy cập hệ thống thành công!", "success");
+                loadDashboard();
+            } else {
+                showToast("Sai tài khoản hoặc mật khẩu!");
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+            
+            // Ẩn bảng Dashboard, hiện Auth
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('auth-view').classList.remove('hidden');
+            
+            showToast("Đã đăng xuất!", "success");
+        }
+
+        /* --- DASHBOARD & ADMIN LOGIC --- */
+        function loadDashboard() {
+            document.getElementById('auth-view').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+
+            // Reset inputs
+            document.getElementById('tiktok-account').value = '';
+            document.getElementById('license-key').value = '';
+            document.getElementById('admin-key-display').innerText = '';
+
+            // Check quyền Admin
+            const adminPanel = document.getElementById('admin-panel');
+            if (currentUser === DEFAULT_ADMIN) {
+                adminPanel.classList.remove('hidden');
+            } else {
+                adminPanel.classList.add('hidden');
+            }
+        }
+
+        function generateRandomString(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function generateKey() {
+            // Định dạng: DU-XXXX-XXXX-XXXX
+            const newKey = `DU-${generateRandomString(4)}-${generateRandomString(4)}-${generateRandomString(4)}`;
+            
+            // Lưu vào Storage
+            const keys = JSON.parse(localStorage.getItem('cyber_keys'));
+            keys.push(newKey);
+            localStorage.setItem('cyber_keys', JSON.stringify(keys));
+
+            // Hiển thị
+            document.getElementById('admin-key-display').innerText = `Key vừa tạo: ${newKey}`;
+            showToast("Đã tạo Key thành công!", "success");
+        }
+
+        async function handleStart() {
+            const tiktok = document.getElementById('tiktok-account').value.trim();
+            const key = document.getElementById('license-key').value.trim();
+
+            if (!tiktok) return showToast("Vui lòng nhập tài khoản TikTok!");
+            if (!key) return showToast("Vui lòng nhập License Key!");
+
+            // Kiểm tra key hợp lệ
+            const keys = JSON.parse(localStorage.getItem('cyber_keys'));
+            if (!keys.includes(key)) {
+                return showToast("License Key không hợp lệ hoặc không tồn tại!");
+            }
+
+            // Hợp lệ
+            showModal(`Tài khoản ${tiktok} đã được xử lý thành công!`);
+
+            // Gửi Webhook nếu có cấu hình
+            if (WEBHOOK_URL && WEBHOOK_URL !== "DÁN_WEBHOOK_VÀO_ĐÂY") {
+                try {
+                    await fetch(WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: "Cyber Bot",
+                            avatar_url: "https://i.imgur.com/4M34hi2.png",
+                            content: `**[SYSTEM LOG]**\n> User đang dùng: \`${currentUser}\`\n> Target: \`${tiktok}\`\n> Key sử dụng: \`${key}\``
+                        })
+                    });
+                } catch (error) {
+                    console.error("Webhook gửi thất bại:", error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
